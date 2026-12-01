@@ -26,6 +26,7 @@ module Typesense
       # Append a unique import_id to all of the documents indexed in this batch
       import_id = DateTime.now.to_i
       import_attributes = { import_id: import_id }
+      skipped = 0
 
       # Iterate over the keys and query the records belonging to each project model
       model_classes.keys.each do |model_class|
@@ -33,14 +34,25 @@ module Typesense
         ids = model_classes[model_class]
 
         klass.for_search(ids) do |records|
-          documents = records.map { |r| r.to_search_json(options).merge(import_attributes) }
+          documents = records.filter_map do |record|
+            begin
+              record.to_search_json(options).merge(import_attributes)
+            rescue StandardError => error
+              skipped += 1
+              Rails.logger.error(
+                (["Skipping #{record.class} id=#{record.id} - #{error.class}: #{error.message}"] + error.backtrace.to_a).join("\n")
+              )
+              nil
+            end
+          end
 
-          collection.documents.import(documents, action: 'upsert')
+          collection.documents.import(documents, action: 'upsert') if documents.any?
         end
       end
 
       # Delete any records from the index not included in this batch
       collection.documents.delete(filter_by: "import_id:!=#{import_id}")
+      Rails.logger.warn("Search indexing skipped #{skipped} record(s)") if skipped.positive?
     end
 
     def update
