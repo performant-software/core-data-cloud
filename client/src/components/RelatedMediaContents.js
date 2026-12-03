@@ -275,7 +275,7 @@ const RelatedMediaContents = (props: Props) => {
           <LazyImage
             className={cx(styles.ui, styles.small, styles.image)}
             dimmable={false}
-            preview={resolveAttributeValue('content_thumbnail_url', relationship)}
+            preview={resolveAttributeValue('content_preview_url', relationship)}
             size='small'
             src={resolveAttributeValue('content_iiif_url', relationship)}
           />

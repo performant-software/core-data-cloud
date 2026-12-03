@@ -143,7 +143,7 @@ const MediaContents = () => {
           <LazyMedia
             dimmable={false}
             contentType={mediaContent.content_type}
-            preview={mediaContent.content_thumbnail_url}
+            preview={mediaContent.content_preview_url}
           />
         )}
         renderMeta={() => ''}
