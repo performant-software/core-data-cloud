@@ -9,7 +9,8 @@
 .relatedMediaContents .ui.small.image {
   width: 100%;
   aspect-ratio: 1 / 0.75;
-  object-fit: cover;
+  object-fit: contain;
+  background-color: #f9fafb;
   display: flex;
   align-items: center;
   justify-content: center;
