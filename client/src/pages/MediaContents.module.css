@@ -1,0 +1,6 @@
+.mediaContents :global(.ui.cards .lazy-media img.ui.image) {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background-color: #f9fafb;
+}

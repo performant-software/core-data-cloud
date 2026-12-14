@@ -16,6 +16,7 @@ import useSelectable from '../hooks/Selectable';
 import { useTranslation } from 'react-i18next';
 import Views from '../constants/ListViews';
 import WindowUtils from '../utils/Window';
+import styles from './MediaContents.module.css';
 
 const MediaContents = () => {
   const [view, setView] = useState(Views.all);
@@ -44,7 +45,7 @@ const MediaContents = () => {
   ), []);
 
   return (
-    <>
+    <div className={styles.mediaContents}>
       <ListViewMenu
         icons={{
           all: (
@@ -143,7 +144,7 @@ const MediaContents = () => {
           <LazyMedia
             dimmable={false}
             contentType={mediaContent.content_type}
-            preview={mediaContent.content_thumbnail_url}
+            preview={mediaContent.content_preview_url}
           />
         )}
         renderMeta={() => ''}
@@ -158,7 +159,7 @@ const MediaContents = () => {
           text: t('MediaContents.sort.name')
         }]}
       />
-    </>
+    </div>
   );
 };
 
