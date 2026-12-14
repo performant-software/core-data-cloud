@@ -13,6 +13,12 @@ Sidekiq::Web.use Rack::Auth::Basic do |email, password|
 end
 
 Rails.application.routes.draw do
+  # Block Active Storage's built-in direct upload endpoint. It doesn't use
+  # authentication and would allow users to upload files without authorization.
+  # We only run uploads through the triple-eye-effable route so we don't
+  # need the direct upload endpoint at all.
+  post '/rails/active_storage/direct_uploads', to: proc { [404, { 'Content-Type' => 'application/json' }, ['{"errors":"Not found"}']] }
+
   # Preserve `/core_data/**` API routes from the old connector gem
   scope path: 'core_data', module: 'core_data_connector' do
     # JWT authentication
