@@ -39,3 +39,6 @@ production:
 staging:
   <<: *default
   url: <%= ENV.fetch("DATABASE_URL") { '' }.gsub(/postgres/, 'postgis') %>
+test:
+  <<: *default
+  database: <%= ENV.fetch('DATABASE_TEST_NAME') { "#{ENV.fetch('DATABASE_NAME') { 'fairdata' }}_test" } %>

@@ -60,9 +60,9 @@ module CoreDataConnector
       !project.archived? && owner? && current_user.member?
     end
 
-    # Allowed attributes.
+    # Allowed attributes. A membership cannot be moved to another project once it has been created.
     def permitted_attributes
-      [:user_id, :project_id, :role, :password, :password_confirmation]
+      [:user_id, :role, :password, :password_confirmation]
     end
 
     # Allowed create attributes

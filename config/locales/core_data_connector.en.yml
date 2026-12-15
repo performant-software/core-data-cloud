@@ -124,6 +124,8 @@ en:
       authorize: "You do not have permission to import these records. Please contact your system administrator."
     manifest:
       unique: "Only a single manifest can exist per relationship"
+    media_contents:
+      content_url: "The content URL must belong to one of the merged records"
     mergeable:
       ids: "IDs are required"
     nameable:
