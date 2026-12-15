@@ -2,6 +2,14 @@ module CoreDataConnector
   module MergeableController
     extend ActiveSupport::Concern
 
+    protected
+
+    # Called after the merge has been authorized and before the records are merged. Controllers can override this to
+    # finish building the new item (e.g. loading content that must only be fetched for an authorized request).
+    def prepare_merge(item, items)
+      # Implemented in controllers
+    end
+
     included do
       # Search methods
       search_methods :search_merged_uuid
@@ -17,6 +25,9 @@ module CoreDataConnector
                   .where(id: params[:ids])
 
         authorize_destroy items
+        authorize_same_model item, items
+
+        prepare_merge item, items
 
         begin
           service = Merge::Merger.new
@@ -37,15 +48,19 @@ module CoreDataConnector
       private
 
       def authorize_create(item)
-        policy = Pundit.policy!(current_user, item)
-        policy.create?
+        authorize item, :create?, policy_class: policy_class
       end
 
       def authorize_destroy(items)
         items.each do |item|
-          policy = Pundit.policy!(current_user, item)
-          policy.destroy?
+          authorize item, :destroy?, policy_class: policy_class
         end
+      end
+
+      def authorize_same_model(item, items)
+        return if items.all? { |merged| merged.project_model_id == item.project_model_id }
+
+        raise Pundit::NotAuthorizedError, 'Merged records must belong to the same project model'
       end
 
       def search_merged_uuid(query)
