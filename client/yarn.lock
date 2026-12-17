@@ -2032,10 +2032,10 @@
     remark-rehype "^11.1.0"
     unified "^11.0.4"
 
-"@performant-software/geospatial@^3.1.29":
-  version "3.1.29"
-  resolved "https://registry.yarnpkg.com/@performant-software/geospatial/-/geospatial-3.1.29.tgz#902168efe328224044f8fa13f947387e78af487d"
-  integrity sha512-JyL4IwTSCEUdU/laXCw0JhxP1AGfgvq9KX3xCXezDGYtwJiO4+aJrHRyIGZP2RbwEgyw4NL0bKEM72+zsxwUhw==
+"@performant-software/geospatial@^3.1.35":
+  version "3.1.35"
+  resolved "https://registry.yarnpkg.com/@performant-software/geospatial/-/geospatial-3.1.35.tgz#7ca4a80d4421c3f3b10c4e84f58665fcb6b96e10"
+  integrity sha512-djCnJBpRLNan+LhMPoZOJ1xZ1bAhZmcCWBg9N1gY4gzIUax6ZvXKp1Xks0BXheH5VwHKzoYiszpC+gtJ1lU28w==
   dependencies:
     "@allmaps/maplibre" "^1.0.0-beta.43"
     "@mapbox/mapbox-gl-draw" "1.4.3"
@@ -2047,10 +2047,10 @@
     react-map-gl "^8.0.4"
     underscore "^1.13.7"
 
-"@performant-software/semantic-components@^3.1.34":
-  version "3.1.34"
-  resolved "https://registry.yarnpkg.com/@performant-software/semantic-components/-/semantic-components-3.1.34.tgz#2e965d3f893c71442bee20106c457a02a716d4ec"
-  integrity sha512-L1kA303nsVsuIZXm/FVqZHXF7xPajCwhCGwL0IVuOcu6+Q/1cIuohnGCpMNua981ta839vpbfiUmJmzhwF03xg==
+"@performant-software/semantic-components@^3.1.35":
+  version "3.1.35"
+  resolved "https://registry.yarnpkg.com/@performant-software/semantic-components/-/semantic-components-3.1.35.tgz#be008549f44dc775e6eb63ddb8e328426faaf364"
+  integrity sha512-/Ig0xbw7jcMk3Vm8tRaAwVmIF1Xr2xWkG8H6xyQgnPOV09/0Rovt4gO24tYG85h9e5mRucZgUwtWcBamZTc44g==
   dependencies:
     "@react-google-maps/api" "^2.20.7"
     axios "^1.10.0"
@@ -2068,10 +2068,10 @@
     zotero-api-client "^0.40.0"
     zotero-translation-client "^5.0.1"
 
-"@performant-software/shared-components@^3.1.34":
-  version "3.1.34"
-  resolved "https://registry.yarnpkg.com/@performant-software/shared-components/-/shared-components-3.1.34.tgz#0c00cd2b3ff9f4f4f7c7d4beba5e16e7ed22153b"
-  integrity sha512-vrL01YZcRIXTxAT2SzmTMP4UQIUNj5jHafyjnfo5ezxmynXmXvFEoeonuS3JJe+Sghfiy4RHm6Ehrh8iUqojqA==
+"@performant-software/shared-components@^3.1.35":
+  version "3.1.35"
+  resolved "https://registry.yarnpkg.com/@performant-software/shared-components/-/shared-components-3.1.35.tgz#57a2653de70c572a2286660d2edde7b15c822986"
+  integrity sha512-TA0gJ+14QHV4iXUBIibzYlTbf49GjSphgIDsgi8BFfeljIARBf2kZ5Qfk/Yy5As0irk7WHwNphSdJd2gM+/7LA==
   dependencies:
     "@rails/activestorage" "^8.0.201"
     "@react-google-maps/api" "^2.20.7"
@@ -2087,10 +2087,10 @@
     underscore "^1.13.7"
     zotero-translation-client "^5.0.1"
 
-"@performant-software/user-defined-fields@^3.1.34":
-  version "3.1.34"
-  resolved "https://registry.yarnpkg.com/@performant-software/user-defined-fields/-/user-defined-fields-3.1.34.tgz#086af776704d949508312a5ea98d2e10b192d217"
-  integrity sha512-8bunsbFwZqGR4tIv8bKH/Gj3a4ImgO6QyxmKpjmNlAq2iecZGbjpktjQYhFuIbV+W1yVwtpT+cG/wZx0/MJ9kw==
+"@performant-software/user-defined-fields@^3.1.35":
+  version "3.1.35"
+  resolved "https://registry.yarnpkg.com/@performant-software/user-defined-fields/-/user-defined-fields-3.1.35.tgz#e3a2b091add7e6137cb87eeaec6409cc5bd0764c"
+  integrity sha512-XCgmy/VMEHwfURI4tHynp9QCIhCtyLNTKLkDU9qEMxSaW5fEpCQ0yjf0KATVgBmCcC/V/xuKeX0IMHGAmIdpFw==
   dependencies:
     i18next "^25.3.2"
     semantic-ui-react "^2.1.5"
