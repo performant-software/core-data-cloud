@@ -567,7 +567,7 @@ module CoreDataConnector
             next unless record.user_defined
 
             value = convert_value(field, record.user_defined[field.uuid])
-            next unless value.present?
+            next unless value.present? || value == false
 
             key = field.uuid
             hash[key] = value
