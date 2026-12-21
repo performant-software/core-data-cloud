@@ -1,7 +1,7 @@
 module CoreDataConnector
   class RelationshipsController < ApplicationController
     # Includes
-    include Api::Uploadable
+    include UploadableController
     include ManifestsController
     include UserDefinedFields::Queryable
 

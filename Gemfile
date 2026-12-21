@@ -85,4 +85,7 @@ group :development, :test do
 
   # Environment variable management
   gem 'dotenv-rails', '~> 3.2.0'
+
+  # Testing
+  gem 'rspec-rails', '~> 8.1'
 end

@@ -13,7 +13,7 @@ module CoreDataConnector
     def create?
       return true if current_user.admin?
 
-      !project.archived? && member?
+      !project.archived? && member? && valid_identifiable?
     end
 
     # A user can delete a web identifier if they are an admin user or member of owning the project.
@@ -30,11 +30,21 @@ module CoreDataConnector
       !project.archived? && member?
     end
 
-    # A user can update a web identifier if they are an admin user or member of owning the project.
+    # A user can update a web identifier if they are an admin user or member of owning the project. This runs against
+    # the stored record, so it does not check the identified record: an identifier whose record is no longer
+    # available to the project must still be editable so it can be repaired.
     def update?
       return true if current_user.admin?
 
       !project.archived? && member?
+    end
+
+    # Checked after the new attributes are assigned: the user must still be able to update the identifier, and the
+    # identified record must be available to the project.
+    def update_target?
+      return true if current_user.admin?
+
+      update? && valid_identifiable?
     end
 
     # Allowed create/update attributes
@@ -43,6 +53,17 @@ module CoreDataConnector
     end
 
     private
+
+    # Returns true if the identified record is owned by or shared with the web authority's project.
+    def valid_identifiable?
+      identifiable_class = web_identifier.identifiable_type&.safe_constantize
+      return false unless identifiable_class.is_a?(Class) && identifiable_class.include?(Ownable)
+
+      identifiable_class
+        .all_records_by_project(project_id)
+        .where(id: web_identifier.identifiable_id)
+        .exists?
+    end
 
     # Returns true if the current user has a `user_projects` record for the web identifier's project.
     def member?
