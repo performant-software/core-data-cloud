@@ -11,6 +11,14 @@ module CoreDataConnector
       # offline exports) so the relationship-traversal SQL lives in exactly one place.
       class RelatedRecordsQuery
 
+        def self.relationship_for(record)
+          relationships = record[:public_v1_relationship_inverse] ? record.relationships : record.related_relationships
+          relationship = relationships.detect { |item| item.id == record[:public_v1_relationship_id] }
+          return relationship if relationship
+
+          raise KeyError, "Nested relationship #{record[:public_v1_relationship_id]} was not preloaded"
+        end
+
         def initialize(record:, related_class:, project_ids:, project_model_relationship_uuid: nil)
           @record = record
           @related_class = related_class
@@ -23,6 +31,8 @@ module CoreDataConnector
           related_class
             .joins(join_sql)
             .joins(project_model: :project)
+            .select("#{related_class.quoted_table_name}.*", 'record.relationship_id AS public_v1_relationship_id',
+                    'record.is_inverse AS public_v1_relationship_inverse')
             .where.not(project: { archived: true })
             .order('record.order')
             .published
@@ -72,6 +82,8 @@ module CoreDataConnector
               )
               .select(Relationship.arel_table[:related_record_id].as('id'))
               .select(Relationship.arel_table[:order].as('order'))
+              .select(Relationship.arel_table[:id].as('relationship_id'))
+              .select('FALSE AS is_inverse')
           )
         end
 
@@ -90,6 +102,8 @@ module CoreDataConnector
               )
               .select(Relationship.arel_table[:primary_record_id].as('id'))
               .select(Relationship.arel_table[:order].as('order'))
+              .select(Relationship.arel_table[:id].as('relationship_id'))
+              .select('TRUE AS is_inverse')
           )
         end
 

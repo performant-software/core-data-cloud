@@ -8,20 +8,10 @@ module CoreDataConnector
           # Retrieve all of the user-defined fields on the passed item
           render_user_defined item, item.project_model.user_defined_fields, serialized
 
-          # Only render relationships for an annotation route
           return serialized unless options[:nested_resource].to_s.to_bool
 
-          # Retrieve all of the user-defined fields on the relationships for the passed item
-          item.relationships.each do |relationship|
-            user_defined_fields = relationship.project_model_relationship.user_defined_fields
-            render_user_defined relationship, user_defined_fields, serialized
-          end
-
-          # Retrieve all of the user-defined fields on the related relationships for the passed item
-          item.related_relationships.each do |relationship|
-            user_defined_fields = relationship.project_model_relationship.user_defined_fields
-            render_user_defined relationship, user_defined_fields, serialized
-          end
+          relationship = RelatedRecordsQuery.relationship_for(item)
+          render_user_defined relationship, relationship.project_model_relationship.user_defined_fields, serialized
 
           serialized
         end
