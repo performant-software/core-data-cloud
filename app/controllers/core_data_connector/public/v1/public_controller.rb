@@ -8,6 +8,13 @@ module CoreDataConnector
 
         protected
 
+        def apply_sort(query)
+          query = super
+          return query unless nested_resource? && current_record.present? && params[:project_ids].present?
+
+          query.order('record.relationship_id', 'record.is_inverse')
+        end
+
         def base_query
           return item_class.none unless params[:project_ids].present?
 
@@ -30,6 +37,10 @@ module CoreDataConnector
 
         def find_record(query)
           query.find_by!(uuid: params[:id])
+        end
+
+        def load_records(item)
+          super.merge(nested_resource: nested_resource?)
         end
 
         def policy_class

@@ -128,7 +128,9 @@ module CoreDataConnector
           project_ids: [project_id]
         )
 
-        records = query.call.to_a
+        records = query.call
+                       .order("#{related_class.quoted_table_name}.id", 'record.relationship_id', 'record.is_inverse')
+                       .to_a
 
         # Skip writing a file entirely when there are no related records for this connection
         return if records.empty?
@@ -139,7 +141,8 @@ module CoreDataConnector
         nested_directory = File.join(model_directory, record.uuid)
         FileUtils.mkdir_p(nested_directory)
 
-        write_json(File.join(nested_directory, "#{route_key(related_class)}.json"), index_payload(related_class, records))
+        write_json(File.join(nested_directory, "#{route_key(related_class)}.json"),
+                   index_payload(related_class, records, nested_resource: true))
       end
 
       def base_query(model_class)
@@ -150,15 +153,16 @@ module CoreDataConnector
           .published
       end
 
-      def index_payload(model_class, records)
+      def index_payload(model_class, records, nested_resource: false)
         {
-          route_key(model_class).to_sym => serializer_for(model_class).render_index(records),
+          route_key(model_class).to_sym => serializer_for(model_class, nested_resource: nested_resource).render_index(records),
           list: { count: records.size }
         }
       end
 
-      def serializer_for(model_class)
-        "CoreDataConnector::Public::V1::#{route_key(model_class).camelize}Serializer".constantize.new(nil, {})
+      def serializer_for(model_class, nested_resource: false)
+        "CoreDataConnector::Public::V1::#{route_key(model_class).camelize}Serializer".constantize
+          .new(nil, { nested_resource: nested_resource })
       end
 
       def route_key(model_class)
